@@ -7,7 +7,7 @@ if(dirname(out)!==root)throw new Error('Build output must stay inside the projec
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 const files=[
-  'index.html','src','vendor','assets/fonts',
+  'index.html','src','vendor','assets/fonts','projects/ledgerlens',
   'assets/vancouver-geography-v2.png','assets/danial-subtle-stubble-v6.png',
   'assets/projects/concealed-captioning-preview.jpg',
   'assets/projects/aeropilot-preview.jpg','assets/projects/mood-preview.png',
@@ -19,6 +19,12 @@ for(const path of files){
   await mkdir(dirname(destination),{recursive:true});
   await cp(resolve(root,path),destination,{recursive:true});
 }
-const html=await readFile(resolve(out,'index.html'),'utf8');
-for(const [,asset] of html.matchAll(/(?:src|href)="((?:assets|src|vendor)\/[^"#]+)"/g))await readFile(resolve(out,asset));
+for (const page of ['index.html','projects/ledgerlens/index.html']) {
+  const html=await readFile(resolve(out,page),'utf8');
+  for(const [,url] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
+    if (/^(?:[a-z]+:|#|\/)/i.test(url)) continue;
+    const asset=url.split(/[?#]/)[0];
+    await readFile(resolve(out,dirname(page),asset,asset.endsWith('/')?'index.html':''));
+  }
+}
 console.log('Built standalone site in dist; entry-point assets verified.');
