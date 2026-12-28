@@ -66,3 +66,8 @@ h1,h2,h3{text-wrap:balance}
 @media(prefers-color-scheme:dark) and (hover:hover) and (pointer:fine){.content-section .text-link:hover{color:#f0c779}}
 @media(pointer:coarse){.text-link,.site-header nav a,.footer-bottom a{min-height:44px;display:inline-flex;align-items:center}}
 @media(max-height:560px){.stage{min-height:0}.site-header{padding:10px 24px}.monogram{width:34px;height:34px;font-size:29px}.wordmark-sub{display:none}.intro{top:16%}.intro h1{font-size:38px;line-height:1;margin:0 0 10px}.intro-description{font-size:12px;line-height:1.4}.intro .pixel-button{margin-top:12px;min-height:44px;padding:8px 20px;font-size:12px}.chapter-copy{top:16%;width:330px;padding:12px 18px}.chapter-copy .eyebrow{display:none}.chapter-copy h2{font-size:28px;margin:0 0 8px}.chapter-copy p:not(.eyebrow){font-size:12px;line-height:1.4}.chapter-copy .pixel-button,.chapter-copy .text-link{margin-top:8px;padding-top:8px;padding-bottom:8px;font-size:11px}.trail-hud{bottom:max(10px,env(safe-area-inset-bottom));padding-top:8px;padding-bottom:8px}.trail-nav button{min-height:49px}.trail-nav i{height:24px;width:24px;font-size:14px}.trail-line{top:13px}.character-label{font-size:12px}}
+
+/* The light interface is a real screenshot, framed like the other projects. */
+#ledgerlens .ledger-preview{background:#cee2f0;color:#163e54;box-shadow:5px 5px 0 #9ebecf}
+#ledgerlens .ledger-preview img{height:auto;background:#fff}
+@media(min-width:701px) and (max-width:970px){#ledgerlens{grid-template-columns:1fr;gap:32px}#ledgerlens .project-description>p:not(.eyebrow){max-width:64ch}}

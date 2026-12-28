@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LedgerLens · Danial Tajabadipour</title>
+  <meta name="description" content="An offline timer and a duplicate review desk. Watch a lost upload reply, a reviewer’s decision and a restart in iOS Simulator.">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <main class="case">
+    <nav aria-label="Project navigation">
+      <a class="text-link" href="../../#ledgerlens"><span aria-hidden="true">←</span> All projects</a>
+      <a class="text-link" href="ledgerlens-brief.pdf">One-page brief <span aria-hidden="true">↗</span></a>
+    </nav>
+    <header>
+      <p class="eyebrow">LEGAL TECH / APPLIED MACHINE LEARNING</p>
+      <h1>LedgerLens</h1>
+      <p>A phone saves a client call, then loses the reply. Should retrying add another charge? I built an offline timer and a review desk to separate repeat uploads from work that might have been recorded twice.</p>
+      <div class="project-actions">
+        <a class="text-link" href="#review">Review desk <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#ios">iOS recovery <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#model">Model results <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <section id="review" aria-labelledby="review-title">
+      <div class="copy">
+        <p class="eyebrow">01 / BROWSER DEMO · 77 SEC</p>
+        <h2 id="review-title">Three calls on the bill</h2>
+        <p>The first upload arrives three times with the same ID. Rails saves it once. A later call gets its own line. When a third recording overlaps the first exactly, a reviewer can compare them and explain the decision.</p>
+        <p>In this walkthrough, the reviewer excludes the duplicate. The draft drops from <strong>CAD 135 to CAD 90</strong>. Replaying the upload preserves that decision.</p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="review-desk.png" aria-label="Browser walkthrough of retry, review and billing" aria-describedby="desk-caption" src="ledgerlens-demo.mp4"></video>
+        <figcaption id="desk-caption">Silent walkthrough · Fictional matters and billing records</figcaption>
+      </figure>
+    </section>
+    <section id="ios" aria-labelledby="ios-title">
+      <div class="copy">
+        <p class="eyebrow">02 / IOS SIMULATOR · 80 SEC</p>
+        <h2 id="ios-title">The timer survives a restart</h2>
+        <p>SQLite keeps the ID and start time even if the app quits. I simulated an outage, terminated Expo Go and reopened it. After saving the recording, I discarded the first successful reply and reconnected twice.</p>
+        <p>The server had <strong>one 21-second entry</strong>, one creation event and a CAD 1.05 draft. The app termination and requests were real. The connection loss was simulated.</p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="ios-preview.jpg" aria-label="Restarting the timer in iOS Simulator and replaying the upload" aria-describedby="ios-caption" src="ios-recovery.mp4"></video>
+        <figcaption id="ios-caption">Captioned recording · React Native, Expo and SQLite</figcaption>
+      </figure>
+    </section>
+    <section id="model" aria-labelledby="model-title">
+      <div class="copy">
+        <p class="eyebrow">03 / MODEL EVALUATION</p>
+        <h2 id="model-title">A meeting, three minutes apart</h2>
+        <p>An exact rule misses a copied entry if the start time shifts. I trained a logistic regression model on timing and wording, then froze the threshold before testing it on 256 unseen synthetic matters.</p>
+        <p>It caught 189 more duplicate pairs than my first model and raised 26 fewer false alerts. Flagging every model and exact match together exceeded my alert budget, so reviewers choose when to scan.</p>
+      </div>
+      <div>
+        <table>
+          <caption>15,466 synthetic entries · 1,471 duplicate pairs</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Exact times</th><td>93.29%</td><td>45.34%</td></tr>
+            <tr><th scope="row">First model</th><td>94.49%</td><td>78.18%</td></tr>
+            <tr><th scope="row">Updated model</th><td>97.03%</td><td>91.03%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The model found 1,339 duplicate pairs and missed 132. No client or trial data entered training or evaluation.</p>
+      </div>
+    </section>
+    <footer>
+      <p>Independent project. I verified read-only imports against a Canadian Clio Manage trial using fictional entries. Live webhook delivery remains unverified.</p>
+      <a class="text-link" href="../../#ledgerlens">Back to the walk <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>
